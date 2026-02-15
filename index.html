@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eigentümer-Prüfkit: Hausgeld, Betriebskosten & Verwaltung prüfen</title>
+<meta name="description" content="Prüfe deine Hausgeldabrechnung in 30 Minuten. Excel-Rechner, 35-Punkte-Checkliste, 4 Musterbriefe. Für ETW, EFH & Mehrfamilienhäuser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--navy:#1B2A4A;--navy-dark:#0F1A2E;--accent:#2E86AB;--gold:#F0B429;--gold-light:#FFF9E6;
+--green:#38A169;--green-light:#F0FFF4;--red:#E53E3E;--text:#2D3748;--gray:#718096;
+--light:#F7FAFC;--border:#E2E8F0;--white:#FFFFFF;
+}
+body{font-family:'DM Sans',sans-serif;color:var(--text);line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:'Fraunces',serif}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--navy-dark) 0%,var(--navy) 60%,#1e3a5f 100%);color:var(--white);padding:80px 0 60px;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;top:-50%;right:-20%;width:600px;height:600px;background:radial-gradient(circle,rgba(46,134,171,0.12) 0%,transparent 70%);border-radius:50%}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin-bottom:16px;position:relative;z-index:1}
+.hero h1 span{color:var(--gold);display:block}
+.hero-sub{font-size:1.15rem;color:#B0C4D8;max-width:600px;margin-bottom:32px;position:relative;z-index:1}
+.hero-cta{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--navy);font-weight:700;font-size:1.1rem;padding:16px 36px;border-radius:50px;text-decoration:none;transition:all .3s;box-shadow:0 4px 20px rgba(240,180,41,0.35);position:relative;z-index:1}
+.hero-cta:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(240,180,41,0.5)}
+.hero-badge{display:inline-block;background:rgba(56,161,105,0.15);color:var(--green);font-size:.85rem;font-weight:600;padding:6px 16px;border-radius:20px;margin-bottom:20px;border:1px solid rgba(56,161,105,0.25);position:relative;z-index:1}
+
+/* SOCIAL PROOF BAR */
+.proof-bar{background:var(--white);border-bottom:1px solid var(--border);padding:16px 0}
+.proof-items{display:flex;justify-content:center;flex-wrap:wrap;gap:30px}
+.proof-item{display:flex;align-items:center;gap:8px;font-size:.95rem;color:var(--gray)}
+.proof-item strong{color:var(--text)}
+
+/* STATS */
+.stats{padding:60px 0;background:var(--light)}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.stat-card{background:var(--white);border-radius:16px;padding:28px;text-align:center;border:1px solid var(--border);transition:transform .3s}
+.stat-card:hover{transform:translateY(-4px)}
+.stat-icon{font-size:2rem;margin-bottom:8px}
+.stat-number{font-family:'Fraunces',serif;font-size:2rem;font-weight:800;color:var(--navy)}
+.stat-label{color:var(--gray);font-size:.9rem;margin-top:4px}
+
+/* PROBLEM */
+.problem{padding:70px 0}
+.problem h2{font-size:2rem;text-align:center;margin-bottom:12px;color:var(--navy)}
+.problem-sub{text-align:center;color:var(--gray);max-width:700px;margin:0 auto 40px}
+.problem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.problem-card{background:var(--white);border-radius:12px;padding:24px;border-left:4px solid var(--red)}
+.problem-card h3{font-size:1.05rem;margin-bottom:6px;color:var(--navy)}
+.problem-card p{font-size:.92rem;color:var(--gray)}
+
+/* SOLUTION / FEATURES */
+.features{padding:70px 0;background:var(--light)}
+.features h2{font-size:2rem;text-align:center;margin-bottom:12px;color:var(--navy)}
+.features-sub{text-align:center;color:var(--gray);max-width:700px;margin:0 auto 40px}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.feature-card{background:var(--white);border-radius:16px;padding:28px;border:1px solid var(--border);transition:transform .3s}
+.feature-card:hover{transform:translateY(-4px)}
+.feature-icon{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:14px}
+.feature-card h3{font-size:1.1rem;margin-bottom:8px;color:var(--navy)}
+.feature-card p{font-size:.92rem;color:var(--gray)}
+.feature-card ul{list-style:none;padding:0;margin-top:10px}
+.feature-card ul li{font-size:.88rem;color:var(--gray);padding:3px 0;padding-left:20px;position:relative}
+.feature-card ul li::before{content:'✓';position:absolute;left:0;color:var(--green);font-weight:700}
+.f-blue{background:rgba(46,134,171,0.1)}
+.f-gold{background:var(--gold-light)}
+.f-green{background:var(--green-light)}
+
+/* WHO IS IT FOR */
+.audience{padding:70px 0}
+.audience h2{font-size:2rem;text-align:center;margin-bottom:40px;color:var(--navy)}
+.audience-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.audience-card{text-align:center;padding:24px 16px;border-radius:12px;border:1px solid var(--border);background:var(--white)}
+.audience-card .emoji{font-size:2.5rem;margin-bottom:10px}
+.audience-card h3{font-size:1rem;color:var(--navy);margin-bottom:6px}
+.audience-card p{font-size:.85rem;color:var(--gray)}
+
+/* TIMELINE */
+.timeline{padding:70px 0;background:var(--navy);color:var(--white)}
+.timeline h2{font-size:2rem;text-align:center;margin-bottom:40px}
+.timeline-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;max-width:900px;margin:0 auto}
+.timeline-step{text-align:center;position:relative}
+.step-num{width:48px;height:48px;background:var(--gold);color:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.2rem;margin:0 auto 12px;font-family:'Fraunces',serif}
+.step-title{font-weight:700;margin-bottom:4px;font-size:1rem}
+.step-desc{font-size:.85rem;color:#B0C4D8}
+.step-time{font-size:.8rem;color:var(--gold);font-weight:600;margin-top:6px}
+
+/* PRICING */
+.pricing{padding:70px 0;background:var(--light)}
+.pricing-box{max-width:520px;margin:0 auto;background:var(--white);border-radius:20px;padding:40px;border:2px solid var(--gold);text-align:center;box-shadow:0 8px 40px rgba(0,0,0,0.08);position:relative}
+.pricing-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--navy);font-weight:700;font-size:.85rem;padding:6px 20px;border-radius:20px}
+.pricing-box h2{font-size:2rem;color:var(--navy);margin-top:16px}
+.price{font-family:'Fraunces',serif;font-size:3.5rem;font-weight:800;color:var(--navy);margin:16px 0 4px}
+.price-note{color:var(--gray);font-size:.9rem;margin-bottom:20px}
+.pricing-features{text-align:left;margin:20px 0;padding:0 10px}
+.pricing-features li{list-style:none;padding:8px 0;border-bottom:1px solid var(--border);font-size:.95rem;padding-left:28px;position:relative}
+.pricing-features li::before{content:'✅';position:absolute;left:0}
+.pricing-cta{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--navy);font-weight:700;font-size:1.15rem;padding:18px 44px;border-radius:50px;text-decoration:none;transition:all .3s;box-shadow:0 4px 20px rgba(240,180,41,0.35);margin-top:20px;border:none;cursor:pointer;width:100%:justify-content:center}
+.pricing-cta:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(240,180,41,0.5)}
+.roi-box{background:var(--green-light);border:1px solid var(--green);border-radius:12px;padding:14px 18px;margin-top:20px;text-align:center}
+.roi-box strong{color:var(--green)}
+
+/* FAQ */
+.faq{padding:70px 0}
+.faq h2{font-size:2rem;text-align:center;margin-bottom:40px;color:var(--navy)}
+.faq-list{max-width:700px;margin:0 auto}
+.faq-item{border:1px solid var(--border);border-radius:12px;margin-bottom:12px;overflow:hidden;background:var(--white)}
+.faq-q{padding:18px 24px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;color:var(--navy);font-size:.98rem}
+.faq-q::after{content:'+';font-size:1.4rem;color:var(--accent);transition:transform .3s}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{padding:0 24px;max-height:0;overflow:hidden;transition:all .3s;color:var(--gray);font-size:.92rem;line-height:1.6}
+.faq-item.open .faq-a{padding:0 24px 18px;max-height:500px}
+
+/* FINAL CTA */
+.final-cta{padding:70px 0;background:linear-gradient(135deg,var(--navy-dark),var(--navy));color:var(--white);text-align:center}
+.final-cta h2{font-size:2rem;margin-bottom:12px}
+.final-cta p{color:#B0C4D8;max-width:550px;margin:0 auto 28px;font-size:1.05rem}
+
+/* FOOTER */
+footer{padding:30px 0;background:var(--navy-dark);color:var(--gray);text-align:center;font-size:.82rem}
+
+@media(max-width:768px){
+.hero{padding:50px 0 40px}
+.proof-items{gap:16px}
+.stat-card{padding:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+<div class="container">
+<div class="hero-badge">🏠 Für alle Eigentümer – ETW, EFH & Mehrfamilienhaus</div>
+<h1>Dein Hausgeld ist zu hoch?<span>Finde es in 30 Minuten heraus.</span></h1>
+<p class="hero-sub">Excel-Rechner, 35-Punkte-Checkliste und 4 Musterbriefe – alles was du brauchst, um deine Hausgeldabrechnung zu prüfen und zu viel gezahltes Geld zurückzuholen.</p>
+<a href="#" class="hero-cta" onclick="alert('Hier kommt dein Gumroad-Link hin')">Kit herunterladen – 14,99 € →</a>
+</div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<div class="proof-bar">
+<div class="container">
+<div class="proof-items">
+<div class="proof-item">📊 <strong>4 Blatt</strong> Excel-Rechner</div>
+<div class="proof-item">✅ <strong>35 Punkte</strong> Checkliste</div>
+<div class="proof-item">✉️ <strong>4 Musterbriefe</strong> sofort einsetzbar</div>
+<div class="proof-item">⬇️ <strong>Sofort-Download</strong></div>
+</div>
+</div>
+</div>
+
+<!-- STATS -->
+<section class="stats">
+<div class="container">
+<div class="stats-grid">
+<div class="stat-card">
+<div class="stat-icon">⚠️</div>
+<div class="stat-number">34%</div>
+<div class="stat-label">der Hausgeldabrechnungen enthalten Fehler</div>
+</div>
+<div class="stat-card">
+<div class="stat-icon">💰</div>
+<div class="stat-number">500–1.500 €</div>
+<div class="stat-label">durchschnittliches Einsparpotenzial pro Jahr</div>
+</div>
+<div class="stat-card">
+<div class="stat-icon">🏢</div>
+<div class="stat-number">9,2 Mio.</div>
+<div class="stat-label">Eigentumswohnungen in Deutschland</div>
+</div>
+<div class="stat-card">
+<div class="stat-icon">📈</div>
+<div class="stat-number">+18%</div>
+<div class="stat-label">Hausgeld-Steigerung seit 2020</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem">
+<div class="container">
+<h2>Kommt dir das bekannt vor?</h2>
+<p class="problem-sub">Als Eigentümer zahlst du jeden Monat Hausgeld – aber weißt du, ob die Abrechnung stimmt?</p>
+<div class="problem-grid">
+<div class="problem-card">
+<h3>🤷 Hausgeld steigt, aber warum?</h3>
+<p>Die Verwaltung erhöht das Hausgeld, ohne dass klar ist, welche Kosten gestiegen sind. Du zahlst, ohne zu verstehen.</p>
+</div>
+<div class="problem-card">
+<h3>📋 Abrechnung = Zahlenfriedhof</h3>
+<p>Verteilerschlüssel, MEA, Instandhaltungsrücklage – die Abrechnung ist 20 Seiten lang und niemand blickt durch.</p>
+</div>
+<div class="problem-card">
+<h3>🏢 Verwaltung antwortet nicht</h3>
+<p>Belegeinsicht? Wird verschleppt. Fragen? Werden ignoriert. Du weißt nicht, wie du dich wehren kannst.</p>
+</div>
+<div class="problem-card">
+<h3>🏠 EFH: Kosten unkontrolliert</h3>
+<p>Versicherung, Energie, Grundsteuer – als Eigenheimbesitzer fehlt dir der Überblick, was „normal" kostet.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+<div class="container">
+<h2>Deine Lösung: Das Eigentümer-Prüfkit</h2>
+<p class="features-sub">3 professionelle Werkzeuge, die du sofort einsetzen kannst – kein Vorwissen nötig.</p>
+<div class="feature-grid">
+
+<div class="feature-card">
+<div class="feature-icon f-blue">📊</div>
+<h3>Excel-Rechner (4 Blätter)</h3>
+<p>Trage deine Zahlen ein, der Rest läuft automatisch.</p>
+<ul>
+<li>Hausgeld-Prüfer (WEG) mit Ampelsystem</li>
+<li>Betriebskosten-Rechner für Selbstnutzer</li>
+<li>Umlagen-Rechner für Vermieter</li>
+<li>Referenzwerte & Durchschnitte</li>
+</ul>
+</div>
+
+<div class="feature-card">
+<div class="feature-icon f-gold">✅</div>
+<h3>35-Punkte-Checkliste (PDF)</h3>
+<p>Systematisch jeden Punkt deiner Abrechnung prüfen.</p>
+<ul>
+<li>Teil A: 15 Punkte Hausgeld (WEG)</li>
+<li>Teil B: 12 Punkte Betriebskosten (ETW + EFH)</li>
+<li>Teil C: 8 Punkte Verwaltungs-Check</li>
+<li>Praxis-Tipps bei jedem Punkt</li>
+</ul>
+</div>
+
+<div class="feature-card">
+<div class="feature-icon f-green">✉️</div>
+<h3>4 Musterbriefe + Fristen (PDF)</h3>
+<p>Einwendung erheben, Belegeinsicht fordern, Verwaltung wechseln.</p>
+<ul>
+<li>Einwendung Hausgeldabrechnung</li>
+<li>Antrag Belegeinsicht</li>
+<li>Rüge Verwaltungskosten</li>
+<li>Antrag Eigentümerversammlung</li>
+</ul>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- AUDIENCE -->
+<section class="audience">
+<div class="container">
+<h2>Für wen ist das Kit?</h2>
+<div class="audience-grid">
+<div class="audience-card">
+<div class="emoji">🏢</div>
+<h3>ETW-Eigentümer</h3>
+<p>Eigentumswohnung mit WEG-Verwaltung. Hausgeldabrechnung prüfen & Verwaltung kontrollieren.</p>
+</div>
+<div class="audience-card">
+<div class="emoji">🏠</div>
+<h3>EFH / DHH-Besitzer</h3>
+<p>Einfamilienhaus oder Doppelhaushälfte. Laufende Kosten erfassen & Einsparpotenzial finden.</p>
+</div>
+<div class="audience-card">
+<div class="emoji">🏗️</div>
+<h3>Vermieter</h3>
+<p>Wohnung oder Mehrfamilienhaus. Umlagefähige Kosten korrekt berechnen & rechtssicher abrechnen.</p>
+</div>
+<div class="audience-card">
+<div class="emoji">🔑</div>
+<h3>Neu-Eigentümer</h3>
+<p>Gerade erst gekauft? Verstehe von Anfang an, was du zahlst und ob es angemessen ist.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline">
+<div class="container">
+<h2>In 4 Schritten zum Ergebnis</h2>
+<div class="timeline-steps">
+<div class="timeline-step">
+<div class="step-num">1</div>
+<div class="step-title">Kit herunterladen</div>
+<div class="step-desc">Sofort nach Bezahlung – Excel + 2 PDFs</div>
+<div class="step-time">⏱ 1 Minute</div>
+</div>
+<div class="timeline-step">
+<div class="step-num">2</div>
+<div class="step-title">Zahlen eintragen</div>
+<div class="step-desc">Abrechnung nehmen, Werte in Excel eingeben</div>
+<div class="step-time">⏱ 15 Minuten</div>
+</div>
+<div class="timeline-step">
+<div class="step-num">3</div>
+<div class="step-title">Checkliste durchgehen</div>
+<div class="step-desc">35 Punkte abhaken, Auffälligkeiten markieren</div>
+<div class="step-time">⏱ 15 Minuten</div>
+</div>
+<div class="timeline-step">
+<div class="step-num">4</div>
+<div class="step-title">Brief absenden</div>
+<div class="step-desc">Musterbrief anpassen, per Einschreiben senden</div>
+<div class="step-time">⏱ 10 Minuten</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing">
+<div class="container">
+<div class="pricing-box">
+<div class="pricing-badge">🏠 Komplett-Kit</div>
+<h2>Eigentümer-Prüfkit</h2>
+<div class="price">14,99 €</div>
+<p class="price-note">Einmalzahlung · Sofort-Download · Kein Abo</p>
+<ul class="pricing-features">
+<li>Excel-Rechner mit 4 Blättern & 125+ Formeln</li>
+<li>35-Punkte-Checkliste (WEG + EFH + Verwaltung)</li>
+<li>4 Musterbriefe zum Ausfüllen & Absenden</li>
+<li>Fristenübersicht & Rechtsreferenz</li>
+<li>Referenzwerte (DDIV, Betriebskostenspiegel)</li>
+</ul>
+<a href="#" class="pricing-cta" onclick="alert('Hier kommt dein Gumroad-Link hin')">Jetzt Kit herunterladen →</a>
+<div class="roi-box">
+<strong>💰 Dein Return:</strong> Investiere 14,99 € – finde potenziell 500–1.500 € Einsparpotenzial.
+<br><strong>Das ist ein ROI von über 3.000%.</strong>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+<div class="container">
+<h2>Häufige Fragen</h2>
+<div class="faq-list">
+
+<div class="faq-item">
+<div class="faq-q">Brauche ich Excel-Kenntnisse?</div>
+<div class="faq-a">Nein. Du trägst nur deine Zahlen in die blau markierten Felder ein – alle Berechnungen laufen automatisch. Ein Ampelsystem (✅ ⚡ ⚠️) zeigt dir sofort, wo Handlungsbedarf besteht.</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-q">Funktioniert das Kit für Eigentumswohnungen UND Häuser?</div>
+<div class="faq-a">Ja! Das Kit deckt alle Eigentumsformen ab: ETW in Mehrparteienhäusern (mit WEG-Verwaltung), Einfamilienhäuser, Doppelhaushälften, Reihenhäuser und auch Vermieter-Situationen. Du nutzt einfach das passende Blatt.</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-q">Ist das ein Ersatz für einen Anwalt?</div>
+<div class="faq-a">Nein – das Kit ist ein Prüfwerkzeug, kein Rechtsberatungsprodukt. Es hilft dir, Fehler zu finden und die richtigen Schritte einzuleiten. Bei komplexen Rechtsstreitigkeiten empfehlen wir einen Fachanwalt für WEG-Recht.</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-q">Wie aktuell sind die Vergleichswerte?</div>
+<div class="faq-a">Die Referenzwerte basieren auf dem Betriebskostenspiegel 2022/2023 (Deutscher Mieterbund) und dem DDIV-Branchenbericht. Die Grundsteuer-Hinweise berücksichtigen die Reform ab 2025.</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-q">Kann ich das Kit auch als Vermieter nutzen?</div>
+<div class="faq-a">Absolut! Blatt 3 (Umlagen-Rechner) berechnet automatisch, welche Kosten du auf deine Mieter umlegen darfst und welche nicht. Mit Rechtsgrundlage zu jeder Position (§2 BetrKV).</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-q">Was bekomme ich genau nach dem Kauf?</div>
+<div class="faq-a">Du erhältst sofort 3 Dateien per Download: eine Excel-Datei (.xlsx) mit 4 Blättern und eine PDF-Checkliste (35 Punkte) sowie eine PDF mit 4 Musterbriefen, Fristenübersicht und Rechtsreferenz. Alles sofort einsetzbar.</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+<div class="container">
+<h2>Dein Hausgeld wartet nicht.<br>Dein Geld auch nicht.</h2>
+<p>Abrechnungssaison ist jetzt. Je früher du prüfst, desto schneller bekommst du dein Geld zurück.</p>
+<a href="#" class="hero-cta" onclick="alert('Hier kommt dein Gumroad-Link hin')" style="font-size:1.15rem">Eigentümer-Prüfkit holen – 14,99 € →</a>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<p>© 2025 Eigentümer-Prüfkit · Kein Rechtsberatungsprodukt · Alle Angaben ohne Gewähr</p>
+</div>
+</footer>
+
+<script>
+document.querySelectorAll('.faq-q').forEach(q=>{
+q.addEventListener('click',()=>{
+const item=q.parentElement;
+document.querySelectorAll('.faq-item').forEach(i=>{if(i!==item)i.classList.remove('open')});
+item.classList.toggle('open');
+});
+});
+
+// Scroll reveal
+const observer=new IntersectionObserver((entries)=>{
+entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)'}});
+},{threshold:0.1});
+document.querySelectorAll('.stat-card,.feature-card,.problem-card,.audience-card,.timeline-step').forEach(el=>{
+el.style.opacity='0';el.style.transform='translateY(20px)';el.style.transition='all .5s ease';
+observer.observe(el);
+});
+</script>
+</body>
+</html>
